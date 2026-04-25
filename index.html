@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Metadata Exposure Visualizer — صورتك بتكشف عنك أكثر مما تتخيل</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- STEP 1: Upload Interface -->
+    <section id="upload-section" class="card-glass upload-card">
+      <div class="icon-circle">
+        <span class="upload-icon">📤</span>
+      </div>
+      <h1 class="main-title">صورتك بتكشف عنك أكثر مما تتخيل</h1>
+      <p class="subtitle">حمّل أي صورة لترى المعلومات المخفية التي يمكن استخراجها منها</p>
+      
+      <div id="drop-zone" class="drop-area">
+        <div class="drop-content">
+          <span class="drop-icon">🖼️</span>
+          <p class="drop-text">اسحب وأفلت الصورة هنا</p>
+          <span class="separator">أو</span>
+          <label for="fileInput" class="btn-primary">اختر صورة</label>
+          <input type="file" id="fileInput" accept="image/*" hidden>
+        </div>
+      </div>
+      
+      <div id="preview-container" class="preview-box hidden">
+        <img id="imagePreview" alt="معاينة الصورة" class="preview-img">
+        <button id="analyzeBtn" class="btn-shock">🔍 ابدأ التحليل العميق</button>
+      </div>
+    </section>
+
+    <!-- STEP 2 & 3: Analysis & Results -->
+    <section id="analysis-section" class="hidden">
+      <div class="scan-overlay">
+        <div class="scan-line"></div>
+        <div class="scan-text-container">
+          <p id="scanStage" class="typing-text"></p>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: Metadata Reveal -->
+    <section id="results-section" class="hidden">
+      <div class="results-header">
+        <h2 class="results-title">📋 تقرير البيانات المستخرجة</h2>
+        <p class="results-subtitle">معلومات مخفية تم تحليلها من صورتك</p>
+      </div>
+      <div id="cardsContainer" class="cards-grid"></div>
+      
+      <div id="finalShock" class="final-shock hidden">
+        <div class="shock-card">
+          <div class="shock-icon">⚠️</div>
+          <h2 class="shock-title">هذه مجرد صورة… لكنها كشفت الكثير</h2>
+          <ul class="shock-list">
+            <li><span>📍 الموقع التقريبي</span></li>
+            <li><span>📱 نوع جهازك</span></li>
+            <li><span>🕒 وقت التقاط الصورة</span></li>
+            <li><span>🧠 معلومات إضافية يمكن استغلالها</span></li>
+          </ul>
+          <div class="awareness-box">
+            <p class="awareness-text">الصور تحتوي على بيانات مخفية يمكن استغلالها بسهولة حتى بدون قصد. احمِ خصوصيتك.</p>
+            <div class="tips">
+              <p>🛡️ نصائح للحماية:</p>
+              <ul>
+                <li>إزالة metadata قبل النشر</li>
+                <li>استخدام تطبيقات حماية الخصوصية</li>
+                <li>عدم مشاركة الصور الحساسة</li>
+              </ul>
+            </div>
+          </div>
+          <button id="resetBtn" class="btn-secondary">🔄 جرب صورة أخرى</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
